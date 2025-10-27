@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zelle's Baking & Cooking | Fun, Fresh, Delicious!</title>
+    
+    <!-- 
+      CDO NOTE:
+      Loading our brand fonts. 'Poppins' is our heading font – it's bold, 
+      bubbly, and full of energy, just like Zelle. 'Inter' is our body 
+      font for its supreme readability and clean, modern feel.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- 
+      CTO NOTE:
+      All CSS is contained within this single <style> tag.
+      We're using CSS variables for the brand palette. This allows for
+      rapid theme adjustments and is a best practice Zelle can grow with.
+    -->
+    <style>
+      /* * =========================================
+       * ROOT & VARIABLE DEFINITIONS (CDO)
+       * =========================================
+       * This is the heart of Zelle's energetic brand.
+       * Bright Pink: Action, fun, confidence.
+       * Teal: Trust, creativity, a great accent.
+       * Dark Gray: Professionalism, grounding the brights.
+      */
+      :root {
+        --font-heading: 'Poppins', sans-serif;
+        --font-body: 'Inter', sans-serif;
+        
+        --color-pink: #ec4899;         /* Bright Pink (Primary Action) */
+        --color-pink-light: #fce7f3;   /* Light Pink (Backgrounds) */
+        --color-pink-dark: #db2777;    /* Pink Hover */
+        
+        --color-teal: #14b8a6;         /* Bright Teal (Secondary) */
+        --color-teal-light: #ccfbf1;   /* Light Teal (Accents) */
+        --color-teal-dark: #0d9488;    /* Teal Hover */
+        
+        --color-white: #ffffff;
+        --color-gray-light: #f3f4f6;
+        --color-gray-med: #e5e7eb;
+        --color-gray-dark: #4b5563;
+        --color-text: #374151;
+        --color-dark: #1f2937;
+        
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        
+        --border-radius-sm: 8px;
+        --border-radius-md: 12px;
+        --border-radius-lg: 16px;
+        
+        --transition-fast: all 0.2s ease-in-out;
+        --transition-med: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        --container-width: 1240px;
+      }
+
+      /* * =========================================
+       * GLOBAL RESET & BASE STYLING (CTO)
+       * =========================================
+      */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        font-family: var(--font-body);
+        font-weight: 400;
+        line-height: 1.6;
+        color: var(--color-text);
+        background-color: var(--color-white);
+        overflow-x: hidden;
+      }
+      
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* * =========================================
+       * TYPOGRAPHY (CDO)
+       * =========================================
+      */
+      h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--color-dark);
+        margin-bottom: 1.25rem;
+        letter-spacing: -0.5px;
+      }
+      
+      h1 { font-size: 3.5rem; font-weight: 800; }
+      h2 { font-size: 2.75rem; }
+      h3 { font-size: 2rem; }
+      h4 { font-size: 1.5rem; }
+      
+      p {
+        margin-bottom: 1.5rem;
+        font-size: 1.05rem;
+        max-width: 70ch;
+      }
+      
+      a {
+        color: var(--color-pink);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition-fast);
+      }
+      
+      a:hover {
+        color: var(--color-pink-dark);
+        text-decoration: underline;
+      }
+      
+      .text-pink { color: var(--color-pink); }
+      .text-teal { color: var(--color-teal); }
+      .text-center { text-align: center; }
+      .text-small { font-size: 0.9rem; }
+      
+      .section-subtitle {
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--color-teal);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      /* * =========================================
+       * LAYOUT & UTILITY CLASSES (CTO)
+       * =========================================
+      */
+      .container {
+        width: 100%;
+        max-width: var(--container-width);
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 1.5rem;
+      }
+      
+      .section {
+        padding: 6rem 0;
+      }
+      
+      .section-condensed {
+        padding: 4rem 0;
+      }
+      
+      .bg-pink-light { background-color: var(--color-pink-light); }
+      .bg-teal-light { background-color: var(--color-teal-light); }
+      .bg-gray-light { background-color: var(--color-gray-light); }
+      
+      .grid {
+        display: grid;
+        gap: 2.5rem;
+      }
+      
+      .grid-2-col { grid-template-columns: 1fr 1fr; }
+      .grid-3-col { grid-template-columns: repeat(3, 1fr); }
+      .grid-4-col { grid-template-columns: repeat(4, 1fr); }
+      
+      .flex-center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .flex-between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .align-center {
+        align-items: center;
+      }
+      
+      /* Spacing utilities */
+      .mt-1 { margin-top: 0.5rem; }
+      .mt-2 { margin-top: 1rem; }
+      .mt-4 { margin-top: 2rem; }
+      .mt-6 { margin-top: 4rem; }
+      
+      .mb-1 { margin-bottom: 0.5rem; }
+      .mb-2 { margin-bottom: 1rem; }
+      .mb-4 { margin-bottom: 2rem; }
+      .mb-6 { margin-bottom: 4rem; }
+
+      /* * =========================================
+       * BUTTONS & FORMS (CDO)
+       * =========================================
+       * Buttons are a core part of the "fun" brand.
+       * They must be bold, rounded, and have a satisfying
+       * click/hover effect.
+      */
+      .btn {
+        font-family: var(--font-heading);
+        display: inline-block;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0.9rem 2.2rem;
+        border-radius: var(--border-radius-md);
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: var(--transition-med);
+        text-decoration: none !important;
+        line-height: 1.4;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+      }
+      
+      .btn-primary {
+        background-color: var(--color-pink);
+        color: var(--color-white);
+        border-color: var(--color-pink);
+      }
+      
+      .btn-primary:hover {
+        background-color: var(--color-pink-dark);
+        border-color: var(--color-pink-dark);
+        color: var(--color-white);
+        transform: scale(1.03) translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+      
+      .btn-secondary {
+        background-color: var(--color-teal);
+        color: var(--color-white);
+        border-color: var(--color-teal);
+      }
+      
+      .btn-secondary:hover {
+        background-color: var(--color-teal-dark);
+        border-color: var(--color-teal-dark);
+        color: var(--color-white);
+        transform: scale(1.03) translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+      
+      .btn-outline-dark {
+        background-color: transparent;
+        color: var(--color-dark);
+        border-color: var(--color-dark);
+      }
+      
+      .btn-outline-dark:hover {
+        background-color: var(--color-dark);
+        color: var(--color-white);
+        transform: scale(1.03) translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+      
+      .btn-link {
+        background: none;
+        border: none;
+        box-shadow: none;
+        color: var(--color-pink);
+        text-decoration: underline;
+        padding: 0;
+        font-size: 1rem;
+        font-family: var(--font-body);
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .btn-link:hover {
+        color: var(--color-pink-dark);
+        transform: none;
+      }
+      
+      .btn-small {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        border-radius: var(--border-radius-sm);
+      }
+      
+      .btn-full {
+        width: 100%;
+        display: block;
+      }
+      
+      /* Form Styling */
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      
+      .form-label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        font-family: var(--font-heading);
+        color: var(--color-dark);
+        margin-bottom: 0.5rem;
+      }
+      
+      .form-control {
+        display: block;
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        font-size: 1rem;
+        font-family: var(--font-body);
+        color: var(--color-text);
+        background-color: var(--color-gray-light);
+        border: 2px solid var(--color-gray-med);
+        border-radius: var(--border-radius-md);
+        transition: var(--transition-fast);
+      }
+      
+      .form-control:focus {
+        outline: none;
+        border-color: var(--color-pink);
+        background-color: var(--color-white);
+        box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+      }
+      
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      /* Quantity Selector */
+      .quantity-selector {
+        display: flex;
+        align-items: center;
+        border: 2px solid var(--color-gray-med);
+        border-radius: var(--border-radius-md);
+        overflow: hidden;
+        max-width: 150px;
+      }
+      
+      .quantity-btn {
+        width: 44px;
+        height: 44px;
+        border: none;
+        background-color: var(--color-white);
+        color: var(--color-pink);
+        font-size: 1.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition-fast);
+        line-height: 1;
+      }
+      .quantity-btn:hover {
+        background-color: var(--color-pink-light);
+      }
+      
+      .quantity-input {
+        width: 50px;
+        height: 44px;
+        text-align: center;
+        border: none;
+        border-left: 2px solid var(--color-gray-med);
+        border-right: 2px solid var(--color-gray-med);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--color-dark);
+        -moz-appearance: textfield;
+      }
+      .quantity-input:focus {
+        outline: none;
+      }
+      .quantity-input::-webkit-outer-spin-button,
+      .quantity-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      /* * =========================================
+       * HEADER & NAVIGATION (CDO)
+       * =========================================
+      */
+      .site-header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 1.5rem 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--color-gray-med);
+        box-shadow: var(--shadow-sm);
+      }
+      
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .logo {
+        font-family: var(--font-heading);
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: var(--color-dark);
+        text-decoration: none;
+        letter-spacing: -0.5px;
+      }
+      .logo span {
+        color: var(--color-pink);
+      }
+      .logo:hover {
+        text-decoration: none;
+        color: var(--color-dark);
+      }
+      
+      .main-nav {
+        display: flex;
+        align-items: center;
+      }
+      
+      .nav-links {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      
+      .nav-links li {
+        margin-left: 2.5rem;
+      }
+      
+      .nav-link {
+        font-family: var(--font-heading);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--color-gray-dark);
+        text-decoration: none;
+        padding: 0.5rem 0;
+        position: relative;
+        transition: var(--transition-fast);
+        cursor: pointer;
+      }
+      
+      /* Active state underline */
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: var(--color-pink);
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.3s ease;
+      }
+      
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--color-pink);
+      }
+      
+      .nav-link.active::after {
+        transform: scaleX(1);
+      }
+      
+      .nav-icons {
+        display: flex;
+        align-items: center;
+        margin-left: 2.5rem;
+      }
+      
+      .cart-icon-wrapper {
+        position: relative;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+      
+      .cart-icon {
+        width: 28px;
+        height: 28px;
+        color: var(--color-dark);
+        transition: var(--transition-fast);
+      }
+      .cart-icon-wrapper:hover .cart-icon {
+        color: var(--color-pink);
+      }
+      
+      .cart-item-count {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        background-color: var(--color-pink);
+        color: var(--color-white);
+        font-size: 0.75rem;
+        font-weight: 700;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        line-height: 1;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+        border: 2px solid var(--color-white);
+      }
+
+      /* Mobile Nav Toggle */
+      .mobile-menu-toggle {
+        display: none; /* Hidden on desktop */
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 1002;
+        margin-left: 1.5rem;
+        padding: 0.5rem;
+      }
+      
+      .mobile-menu-toggle-icon {
+        width: 30px;
+        height: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      
+      .mobile-menu-toggle-icon span {
+        display: block;
+        width: 100%;
+        height: 4px;
+        background-color: var(--color-dark);
+        border-radius: 2px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* * =========================================
+       * PAGE TRANSITION SYSTEM (CTO)
+       * =========================================
+       * JS-driven navigation. 'active' pages are visible.
+      */
+      .page {
+        display: none;
+        opacity: 0;
+        animation: pageFadeIn 0.5s ease forwards;
+      }
+      
+      .page.active {
+        display: block;
+      }
+      
+      @keyframes pageFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      /* * =========================================
+       * PAGE: HOME (CDO)
+       * =========================================
+      */
+      
+      /* Hero Section */
+      .hero-section {
+        min-height: calc(90vh - 90px); /* 90px is header height */
+        display: flex;
+        align-items: center;
+        background-color: var(--color-pink-light);
+        padding: 4rem 0;
+      }
+      
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 4rem;
+      }
+      
+      .hero-text {
+        animation: contentFadeInUp 0.8s ease 0.2s forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      
+      .hero-text h1 {
+        font-size: 4.5rem;
+        line-height: 1.1;
+      }
+      
+      .hero-text p {
+        font-size: 1.25rem;
+        color: var(--color-gray-dark);
+        margin-bottom: 2.5rem;
+      }
+      
+      .hero-image img {
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--shadow-xl);
+      }
+      
+      @keyframes contentFadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      /* Features Section */
+      .feature-card {
+        text-align: center;
+        padding: 2rem;
+      }
+      
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background-color: var(--color-teal-light);
+        color: var(--color-teal-dark);
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      .feature-icon svg {
+        width: 40px;
+        height: 40px;
+      }
+      
+      .feature-card h3 {
+        font-size: 1.75rem;
+        color: var(--color-dark);
+      }
+      
+      .feature-card p {
+        font-size: 1rem;
+        max-width: 40ch;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      /* Instagram Feed Section */
+      .instagram-feed-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1.5rem;
+      }
+      
+      .insta-post {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--border-radius-md);
+        box-shadow: var(--shadow-md);
+        aspect-ratio: 1 / 1;
+      }
+      
+      .insta-post img {
+        transition: var(--transition-med);
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      .insta-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(236, 72, 153, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: var(--transition-med);
+        color: var(--color-white);
+        font-size: 2.5rem;
+      }
+      
+      .insta-post:hover .insta-overlay {
+        opacity: 1;
+      }
+      
+      .insta-post:hover img {
+        transform: scale(1.1);
+      }
+      
+      .instagram-feed-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* * =========================================
+       * PAGE: SHOP ALL (CDO)
+       * =========================================
+      */
+      .page-header {
+        text-align: center;
+        padding: 4rem 0;
+        background-color: var(--color-gray-light);
+        margin-bottom: 6rem;
+      }
+      
+      .page-header h1 {
+        font-size: 3.5rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .page-header p {
+        font-size: 1.15rem;
+        max-width: 60ch;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+      }
+      
+      .product-card {
+        background-color: var(--color-white);
+        border-radius: var(--border-radius-md);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+        transition: var(--transition-med);
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .product-card:hover {
+        box-shadow: var(--shadow-xl);
+        transform: translateY(-8px);
+      }
+      
+      .product-card-image-link {
+        display: block;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      
+      .product-card-image {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .product-card-image img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        transition: var(--transition-med);
+      }
+      
+      .product-card:hover .product-card-image img {
+        transform: scale(1.05);
+      }
+      
+      .product-card-content {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+      
+      .product-card-title {
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-dark);
+        margin-bottom: 0.5rem;
+        text-decoration: none;
+      }
+      .product-card-image-link:hover .product-card-title {
+        color: var(--color-pink);
+      }
+      
+      .product-card-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--color-teal-dark);
+        margin-bottom: 1.5rem;
+      }
+      
+      .product-card-actions {
+        margin-top: auto; /* Pushes button to the bottom */
+      }
+      
+      .product-card-actions .btn {
+        font-size: 0.9rem;
+      }
+
+      /* * =========================================
+       * PAGE: PRODUCT DETAIL PAGE (PDP) (CTO/CDO)
+       * =========================================
+      */
+      .pdp-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: flex-start;
+      }
+      
+      .pdp-image-gallery {
+        position: sticky;
+        top: 120px; /* Header height + padding */
+      }
+      
+      .pdp-main-image img {
+        width: 100%;
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--shadow-xl);
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+      
+      .pdp-details {
+        padding-top: 1rem;
+      }
+      
+      .pdp-details h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      
+      .pdp-price {
+        font-family: var(--font-heading);
+        font-size: 2.25rem;
+        color: var(--color-teal-dark);
+        margin-bottom: 2rem;
+        font-weight: 700;
+      }
+      
+      .pdp-description {
+        font-size: 1.1rem;
+        border-top: 1px solid var(--color-gray-med);
+        border-bottom: 1px solid var(--color-gray-med);
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+      }
+      
+      .pdp-actions {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 2rem;
+        align-items: center;
+      }
+      
+      .pdp-actions .btn {
+        flex-shrink: 0;
+        padding-left: 3rem;
+        padding-right: 3rem;
+      }
+
+      /* * =========================================
+       * PAGE: WORKSHOPS (CDO)
+       * =========================================
+      */
+      .workshop-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      
+      .workshop-card {
+        background-color: var(--color-white);
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition-med);
+      }
+      
+      .workshop-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+      }
+      
+      .workshop-image img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+      }
+      
+      .workshop-content {
+        padding: 2.5rem;
+      }
+      
+      .workshop-content h3 {
+        font-size: 2rem;
+      }
+      
+      .workshop-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .meta-item {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--color-dark);
+        display: flex;
+        align-items: center;
+      }
+      .meta-item svg {
+        width: 20px;
+        height: 20px;
+        color: var(--color-teal);
+        margin-right: 0.5rem;
+      }
+      
+      .workshop-content .btn {
+        margin-top: 1.5rem;
+      }
+
+      /* * =========================================
+       * PAGE: ABOUT ZELLE (CDO)
+       * =========================================
+      */
+      .about-content {
+        align-items: center;
+      }
+      
+      .about-image img {
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--shadow-xl);
+      }
+      
+      .about-text h2 {
+        font-size: 3rem;
+      }
+
+      /* * =========================================
+       * FOOTER (CDO)
+       * =========================================
+      */
+      .site-footer {
+        background-color: var(--color-dark);
+        color: var(--color-gray-light);
+        padding: 5rem 0 3rem 0;
+        margin-top: 6rem;
+      }
+      
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 3rem;
+      }
+      
+      .footer-logo {
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--color-white);
+        margin-bottom: 1.5rem;
+        text-decoration: none;
+      }
+      .footer-logo span { color: var(--color-pink); }
+      .footer-logo:hover { text-decoration: none; }
+      
+      .footer-about p {
+        color: var(--color-gray-med);
+        opacity: 0.9;
+        font-size: 0.95rem;
+        max-width: 40ch;
+      }
+      
+      .footer-widget h4 {
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--color-white);
+        margin-bottom: 1.5rem;
+      }
+      
+      .footer-links {
+        list-style: none;
+      }
+      
+      .footer-links li {
+        margin-bottom: 0.75rem;
+      }
+      
+      .footer-links a {
+        color: var(--color-gray-med);
+        opacity: 0.9;
+        text-decoration: none;
+        font-weight: 400;
+        transition: var(--transition-fast);
+      }
+      
+      .footer-links a:hover {
+        color: var(--color-white);
+        opacity: 1;
+        text-decoration: underline;
+        padding-left: 5px;
+      }
+      
+      .footer-socials {
+        display: flex;
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+      }
+      
+      .social-link {
+        color: var(--color-gray-med);
+        opacity: 0.9;
+      }
+      .social-link svg {
+        width: 24px;
+        height: 24px;
+      }
+      .social-link:hover {
+        color: var(--color-white);
+        opacity: 1;
+        transform: scale(1.1);
+      }
+      
+      .footer-bottom {
+        border-top: 1px solid var(--color-gray-dark);
+        margin-top: 4rem;
+        padding-top: 2rem;
+        text-align: center;
+      }
+      
+      .footer-bottom p {
+        font-size: 0.9rem;
+        color: var(--color-gray-med);
+        opacity: 0.7;
+        margin: 0;
+      }
+
+      /* * =========================================
+       * MODAL & CHECKOUT FLOW (CTO/CDO)
+       * =========================================
+       * This is a "slide-in" cart. It feels much more
+       * premium and "app-like" than a centered modal.
+      */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+      }
+      
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .modal-content {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        max-width: 500px;
+        height: 100%;
+        background-color: var(--color-white);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .modal-overlay.active .modal-content {
+        transform: translateX(0);
+      }
+      
+      .modal-header {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--color-gray-med);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      
+      .modal-title {
+        font-family: var(--font-heading);
+        font-size: 1.75rem;
+        color: var(--color-dark);
+        margin: 0;
+      }
+      
+      .modal-close-btn {
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: var(--color-gray-dark);
+        background: none;
+        border: none;
+        cursor: pointer;
+        line-height: 1;
+        transition: var(--transition-fast);
+      }
+      .modal-close-btn:hover {
+        color: var(--color-pink);
+        transform: rotate(90deg);
+      }
+      
+      .modal-body {
+        padding: 2.5rem 2rem;
+        overflow-y: auto;
+        flex-grow: 1;
+      }
+      
+      /* Simple Modal (for Workshop) */
+      .simple-modal .modal-content {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: 90%;
+        max-width: 600px;
+        height: auto;
+        max-height: 90vh;
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0;
+        border-radius: var(--border-radius-lg);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .simple-modal.active .modal-content {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      
+      /* Checkout Step System */
+      .checkout-step {
+        display: none;
+      }
+      .checkout-step.active {
+        display: block;
+        animation: pageFadeIn 0.4s ease;
+      }
+      
+      /* Step 1: Cart Summary */
+      .cart-item {
+        display: flex;
+        gap: 1.5rem;
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--color-gray-med);
+      }
+      .cart-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+      
+      .cart-item-image img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: var(--border-radius-md);
+      }
+      
+      .cart-item-details {
+        flex: 1;
+      }
+      
+      .cart-item-title {
+        font-family: var(--font-heading);
+        font-weight: 600;
+        color: var(--color-dark);
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+      }
+      
+      .cart-item-price {
+        font-size: 1rem;
+        color: var(--color-teal-dark);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      
+      .cart-item-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .cart-item-actions .quantity-selector {
+        max-width: 120px;
+      }
+      .cart-item-actions .quantity-btn { height: 32px; width: 32px; font-size: 1.2rem; }
+      .cart-item-actions .quantity-input { height: 32px; width: 40px; font-size: 1rem; }
+      
+      .cart-item-remove-btn {
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+      
+      .cart-empty-message {
+        text-align: center;
+        padding: 4rem 0;
+      }
+      .cart-empty-message h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .cart-summary {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid var(--color-gray-med);
+      }
+      
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+      
+      .summary-row.total {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--color-dark);
+        font-family: var(--font-heading);
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px dashed var(--color-gray-med);
+      }
+      
+      .summary-label {
+        font-weight: 500;
+        color: var(--color-gray-dark);
+      }
+      
+      .summary-value {
+        font-weight: 600;
+        color: var(--color-dark);
+      }
+      
+      .checkout-footer {
+        padding: 2rem;
+        border-top: 1px solid var(--color-gray-med);
+        background-color: var(--color-gray-light);
+        flex-shrink: 0;
+        box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+      }
+      
+      /* Step 4: Confirmation */
+      .checkout-success {
+        text-align: center;
+        padding: 4rem 2rem;
+      }
+      
+      .checkout-success-icon {
+        font-size: 5rem;
+        color: var(--color-teal);
+        line-height: 1;
+        margin-bottom: 2rem;
+        animation: successIconPop 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      @keyframes successIconPop {
+        0% { transform: scale(0.5); opacity: 0; }
+        60% { transform: scale(1.1); opacity: 1; }
+        100% { transform: scale(1); }
+      }
+      
+      .checkout-success h2 {
+        font-size: 2.25rem;
+      }
+      
+      .checkout-success p {
+        font-size: 1.1rem;
+        max-width: 45ch;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      /* * =========================================
+       * HELPER: TOAST NOTIFICATION (CTO)
+       * =========================================
+      */
+      .toast-notification {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translate(-50%, 100px);
+        background-color: var(--color-dark);
+        color: var(--color-white);
+        padding: 1rem 2rem;
+        border-radius: var(--border-radius-md);
+        box-shadow: var(--shadow-xl);
+        z-index: 3000;
+        font-family: var(--font-heading);
+        font-weight: 600;
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .toast-notification.show {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+      
+      /* * =========================================
+       * RESPONSIVE DESIGN (CTO)
+       * =========================================
+      */
+      
+      @media (max-width: 1024px) {
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.25rem; }
+        
+        .hero-text h1 { font-size: 3.5rem; }
+
+        .grid-3-col, .grid-4-col, .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .pdp-container {
+          grid-template-columns: 1fr;
+        }
+        
+        .pdp-image-gallery {
+          position: static;
+          top: 0;
+        }
+        
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        
+        .instagram-feed-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .workshop-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .section { padding: 4rem 0; }
+        .container { padding: 0 1.5rem; }
+        
+        h1 { font-size: 2.5rem; }
+        .hero-text h1 { font-size: 2.75rem; }
+        
+        .hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-image {
+          grid-row: 1; /* Move image to top on mobile */
+          margin-bottom: 2rem;
+        }
+        
+        /* Mobile Navigation */
+        .main-nav {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          background-color: var(--color-white);
+          flex-direction: column;
+          justify-content: center; /* Center links vertically */
+          align-items: center; /* Center links horizontally */
+          padding: 6rem 2rem 2rem 2rem;
+          transform: translateX(100%);
+          transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+          z-index: 1001;
+        }
+        
+        .header-content.mobile-nav-open .main-nav {
+          transform: translateX(0);
+          box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        
+        .nav-links {
+          flex-direction: column;
+          align-items: center;
+          width: 100%;
+          text-align: center;
+        }
+        
+        .nav-links li {
+          margin: 0;
+          width: 100%;
+        }
+        
+        .nav-link {
+          font-size: 2rem;
+          font-family: var(--font-heading);
+          font-weight: 700;
+          color: var(--color-dark);
+          padding: 1.25rem 0;
+          display: block;
+          width: 100%;
+        }
+        
+        .nav-link::after {
+          display: none; /* No underlines on mobile */
+        }
+        .nav-link.active {
+          color: var(--color-pink);
+        }
+        
+        .nav-icons {
+          margin-left: auto; /* Push icons to the right, next to logo */
+          z-index: 1002;
+        }
+        
+        .cart-icon-wrapper {
+          margin-right: 1.5rem;
+        }
+        
+        .mobile-menu-toggle {
+          display: flex;
+        }
+        
+        /* Hamburger to "X" animation */
+        .header-content.mobile-nav-open .mobile-menu-toggle-icon span:nth-child(1) {
+          transform: rotate(45deg) translate(8px, 8px);
+        }
+        .header-content.mobile-nav-open .mobile-menu-toggle-icon span:nth-child(2) {
+          opacity: 0;
+          transform: scale(0);
+        }
+        .header-content.mobile-nav-open .mobile-menu-toggle-icon span:nth-child(3) {
+          transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* Layouts */
+        .grid-2-col { grid-template-columns: 1fr; }
+        
+        .instagram-feed-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        
+        .modal-content {
+          max-width: 100vw;
+          width: 100%;
+        }
+      }
+      
+    </style>
+</head>
+<body>
+
+    <!-- 
+      * =========================================
+      * SITE HEADER (CTO)
+      * =========================================
+      * Contains logo, navigation, and cart.
+      * Navigation uses data-navlink attributes for our JS router.
+      * Cart icon has a counter 'cart-item-count'.
+      * Fully responsive with hamburger toggle.
+    -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content" id="header-content">
+                <a href="#" class="logo" data-navlink="home">Zelle's<span>.</span></a>
+                
+                <div class="nav-icons">
+                    <div class="cart-icon-wrapper" id="cart-icon-wrapper">
+                        <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                        <span class="cart-item-count" id="cart-item-count">0</span>
+                    </div>
+                    
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                        <span class="mobile-menu-toggle-icon">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </button>
+                </div>
+
+                <nav class="main-nav" id="main-nav">
+                    <ul class="nav-links">
+                        <li><a href="#" class="nav-link active" data-navlink="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-navlink="shop">Shop All</a></li>
+                        <li><a href="#" class="nav-link" data-navlink="workshops">Workshops</a></li>
+                        <li><a href="#" class="nav-link" data-navlink="about">About Zelle</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+      * =========================================
+      * MAIN CONTENT WRAPPER (CTO)
+      * =========================================
+      * All "pages" live inside <main>. Only the
+      * one with the 'active' class is visible.
+    -->
+    <main>
+
+        <!-- 
+          * =========================================
+          * PAGE: HOME
+          * =========================================
+        -->
+        <section id="page-home" data-page="home" class="page active">
+            
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <span class="section-subtitle">Baking Your Day Brighter</span>
+                            <h1>Fun, Fresh & Seriously Delicious</h1>
+                            <p>
+                                Say goodbye to boring treats! From custom cakes to gooey cookies,
+                                Zelle's is your spot for goodies that taste as amazing as they look.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-lg" data-navlink="shop">Shop All Goodies</a>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://placehold.co/800x800/fce7f3/db2777?text=Zelle's+Colorful+Cake" alt="Colorful cake from Zelle's Baking">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Features Section -->
+            <section class="section">
+                <div class="container">
+                    <div class="text-center mb-6" style="max-width: 650px; margin-left: auto; margin-right: auto;">
+                        <span class="section-subtitle">Why You'll Love Zelle's</span>
+                        <h2>From My Kitchen to Yours</h2>
+                        <p>This isn't just a business, it's my passion. Here's what I promise with every single order.</p>
+                    </div>
+                    
+                    <div class="grid grid-3-col">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c-1.3 0-2.5-.2-3.6-.6M12 21c1.3 0 2.5-.2 3.6-.6M12 3c1.3 0 2.5.2 3.6.6M12 3a9.004 9.004 0 00-8.716 6.747M12 3c-1.3 0-2.5.2-3.6.6M12 15a3 3 0 100-6 3 3 0 000 6z" /></svg>
+                            </div>
+                            <h3>Always Fresh</h3>
+                            <p>No shortcuts! I bake everything to order with the best ingredients I can find. You can taste the difference.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L1.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.25 12L15.404 12.813a4.5 4.5 0 00-3.09 3.09L9 18.75l.813-2.846a4.5 4.5 0 003.09-3.09L15.75 12l-2.846-.813a4.5 4.5 0 00-3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L18.25 12z" /></svg>
+                            </div>
+                            <h3>Made With Love</h3>
+                            <p>Corny? Maybe! But I genuinely love what I do, and I put all my creative energy into every cake and cookie.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.056 3 12s4.03 8.25 9 8.25z" /></svg>
+                            </div>
+                            <h3>Your Vision, My Skills</h3>
+                            <p>Got a wild idea for a birthday cake? A specific color theme? Let's chat! I live for custom orders.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 
+              * CTO/CDO NOTE: Simulated Instagram Feed
+              * This is pure social proof. For Zelle, who is growing
+              * from social media, this is critical. It connects
+              * her `wa.link` past to her professional future.
+            -->
+            <section class="section bg-pink-light">
+                <div class="container">
+                    <div class="instagram-feed-header">
+                        <span class="section-subtitle">Get Inspired</span>
+                        <h2>Follow the Fun @zellesbaking</h2>
+                        <p>Check out my latest creations, behind-the-scenes, and workshop announcements!</p>
+                        <a href="#" class="btn btn-secondary mt-2">Follow on Instagram</a>
+                    </div>
+                    
+                    <div class="instagram-feed-grid">
+                        <div class="insta-post">
+                            <img src="https://placehold.co/400x400/fce7f3/db2777?text=Zelle's+Cupcakes" alt="Instagram post of cupcakes">
+                            <div class="insta-overlay"><span>❤</span></div>
+                        </div>
+                        <div class="insta-post">
+                            <img src="https://placehold.co/400x400/ccfbf1/0d9488?text=Custom+Cake" alt="Instagram post of a custom cake">
+                            <div class="insta-overlay"><span>❤</span></div>
+                        </div>
+                        <div class="insta-post">
+                            <img src="https://placehold.co/400x400/fce7f3/db2777?text=Cookie+Box" alt="Instagram post of a cookie box">
+                            <div class="insta-overlay"><span>❤</span></div>
+                        </div>
+                        <div class="insta-post">
+                            <img src="https://placehold.co/400x400/ccfbf1/0d9488?text=Workshop+Fun" alt="Instagram post of a workshop">
+                            <div class="insta-overlay"><span>❤</span></div>
+                        </div>
+                        <div class="insta-post">
+                            <img src="https://placehold.co/400x400/fce7f3/db2777?text=Behind+The+Scenes" alt="Instagram post of Zelle baking">
+                            <div class="insta-overlay"><span>❤</span></div>
+                        </div>
+                        <div class="insta-post">
+                            <img src="https://placehold.co/400x400/ccfbf1/0d9488?text=Macarons" alt="Instagram post of macarons">
+                            <div class="insta-overlay"><span>❤</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </section>
+
+        <!-- 
+          * =========================================
+          * PAGE: SHOP ALL (E-COMMERCE FUNNEL)
+          * =========================================
+          * CTO NOTE: The 'product-grid-target' div will be
+          * dynamically populated by our JS 'e-commerce engine'.
+        -->
+        <section id="page-shop" data-page="shop" class="page">
+            
+            <header class="page-header">
+                <div class="container">
+                    <span class="section-subtitle">Treat Yourself!</span>
+                    <h1>Shop All Goodies</h1>
+                    <p>
+                        Everything is baked fresh to order. Place your order at least 
+                        48 hours in advance! Need something custom? <a href="#" data-navlink="about">Contact me!</a>
+                    </p>
+                </div>
+            </header>
+            
+            <section class="section-condensed">
+                <div class="container">
+                    <div class="product-grid" id="product-grid-target">
+                        <!-- 
+                          CTO NOTE: This content is a fallback/loader.
+                          JavaScript will clear and render this section.
+                        -->
+                        <div class="product-card">
+                            <div class="product-card-image">
+                                <img src="https://placehold.co/400x400/f3f4f6/a3a3a3?text=Loading..." alt="Loading product">
+                            </div>
+                            <div class="product-card-content">
+                                <h4 class="product-card-title">Loading...</h4>
+                                <div class="product-card-price">$0.00</div>
+                                <div class="product-card-actions">
+                                    <a href="#" class="btn btn-primary btn-small btn-full">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </section>
+        
+        <!-- 
+          * =========================================
+          * PAGE: PRODUCT DETAIL PAGE (PDP)
+          * =========================================
+          * CTO NOTE: This page is a "template". JS will find
+          * the elements by ID and populate them based on
+          * which product was clicked.
+        -->
+        <section id="page-pdp" data-page="pdp" class="page">
+            <div class="section">
+                <div class="container">
+                    <div class="pdp-container" id="pdp-content-target">
+                        <!-- Fallback / Structure -->
+                        <div class="pdp-image-gallery">
+                            <div class="pdp-main-image">
+                                <img src="https://placehold.co/800x800/fce7f3/db2777?text=Zelle's" alt="Product image">
+                            </div>
+                        </div>
+                        <div class="pdp-details">
+                            <h1>Product Title</h1>
+                            <div class="pdp-price">$0.00</div>
+                            <div class="pdp-description">
+                                <p>Loading product details...</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="pdp-quantity" class="form-label">Quantity</label>
+                                <div class="quantity-selector">
+                                    <button class="quantity-btn" data-action="decrease">-</button>
+                                    <input type="number" class="quantity-input" id="pdp-quantity" value="1" min="1">
+                                    <button class="quantity-btn" data-action="increase">+</button>
+                                </div>
+                            </div>
+                            <div class="pdp-actions">
+                                <button class="btn btn-primary btn-full" id="pdp-add-to-cart-btn" data-product-id="">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          * =========================================
+          * PAGE: WORKSHOPS
+          * =========================================
+          * CTO NOTE: This is the second funnel. It's not
+          * e-commerce, it's lead-gen for a service.
+          * The "Book Your Spot" button will trigger a
+          * simple modal form.
+        -->
+        <section id="page-workshops" data-page="workshops" class="page">
+
+            <header class="page-header" style="background-color: var(--color-teal-light);">
+                <div class="container">
+                    <span class="section-subtitle">Learn With Me!</span>
+                    <h1>Baking & Cooking Workshops</h1>
+                    <p>
+                        Want to learn my secrets? Join one of my fun, hands-on workshops!
+                        Perfect for beginners, a date night, or a fun time with friends.
+                    </p>
+                </div>
+            </header>
+            
+            <section class="section-condensed">
+                <div class="container">
+                    <div class="workshop-grid" id="workshop-grid-target">
+                        <!-- JS will populate this -->
+                        <div class="workshop-card">
+                            <div class="workshop-image">
+                                <img src="https://placehold.co/800x600/f3f4f6/a3a3a3?text=Loading..." alt="Loading workshop">
+                            </div>
+                            <div class="workshop-content">
+                                <h3>Loading Workshop...</h3>
+                                <div class="workshop-meta">
+                                    <div class="meta-item">...</div>
+                                    <div class="meta-item">...</div>
+                                </div>
+                                <p>Loading details...</p>
+                                <a href="#" class="btn btn-secondary">Book Your Spot</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </section>
+        
+        <!-- 
+          * =========================================
+          * PAGE: ABOUT ZELLE
+          * =========================================
+        -->
+        <section id="page-about" data-page="about" class="page">
+            
+            <header class="page-header">
+                <div class="container">
+                    <span class="section-subtitle">Hey, I'm Zelle!</span>
+                    <h1>It All Started With a WhatsApp Link...</h1>
+                    <p>
+                        ...and a serious love for sugar. I'm a self-taught baker who
+                        turned a side hustle into a full-blown passion project.
+                    </p>
+                </div>
+            </header>
+            
+            <section class="section-condensed">
+                <div class="container">
+                    <div class="grid grid-2-col align-center about-content">
+                        <div class="about-image">
+                            <img src="https://placehold.co/800x1000/ccfbf1/0d9488?text=Zelle!" alt="Portrait of Zelle">
+                        </div>
+                        <div class="about-text">
+                            <span class="section-subtitle">The Baker Behind the Brand</span>
+                            <h2>Just a Girl Who Loves to Bake</h2>
+                            <p>
+                                Honestly, I never planned on this becoming a business. 
+                                I started by posting my creations on Instagram, and 
+                                friends started asking to buy them. One WhatsApp link later, 
+                                I was running a chaotic (but fun!) micro-bakery from my phone.
+                            </p>
+                            <p>
+                                My goal isn't just to make pretty food. It's to make 
+                                <strong>unforgettably delicious</strong> food. The kind that 
+                                makes you close your eyes and say "wow." Whether it's a 
+                                6-tier custom wedding cake or a simple, perfect chocolate 
+                                chip cookie, I put my whole heart into it.
+                            </p>
+                            <p>
+                                When I'm not covered in flour, you can find me testing 
+                                new recipes, teaching workshops, and dreaming up my 
+                                next big creation. Thanks for being here!
+                            </p>
+                            <a href="#" class="btn btn-primary mt-2" data-navlink="shop">Shop My Favorites</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </section>
+        
+    </main>
+
+    <!-- 
+      * =========================================
+      * SITE FOOTER
+      * =========================================
+    -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-widget footer-about">
+                    <a href="#" class="footer-logo" data-navlink="home">Zelle's<span>.</span></a>
+                    <p>
+                        Fun, fresh, and seriously delicious baked goods
+                        and cooking workshops.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8A8.5 8.5 0 0 1 12 20.3a8.5 8.5 0 0 1-7.9-5.4A8.38 8.38 0 0 1 3 11.5a8.5 8.5 0 0 1 4.7-7.6A8.38 8.38 0 0 1 12 3a8.5 8.5 0 0 1 7.9 5.4A8.38 8.38 0 0 1 21 11.5z"></path><path d="M12 12.9c-2.8 0-5.1 1.7-5.1 3.8v1.1c0 .6.5 1.1 1.1 1.1h8c.6 0 1.1-.5 1.1-1.1v-1.1c0-2.1-2.3-3.8-5.1-3.8z"></path><path d="M12 11.1a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-widget">
+                    <h4>Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-navlink="shop">All Products</a></li>
+                        <li><a href="#">Custom Cakes</a></li>
+                        <li><a href="#">Cupcake Boxes</a></li>
+                        <li><a href="#">Cookies & Brownies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-widget">
+                    <h4>Learn</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-navlink="workshops">Workshops</a></li>
+                        <li><a href="#" data-navlink="about">About Zelle</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-widget">
+                    <h4>Get in Touch</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Me</a></li>
+                        <li><a href="#">Order Catering</a></li>
+                        <li><a href="#">(123) 456-7890</a></li>
+                        <li><a href="#">hello@zelles.com</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Zelle's Baking & Cooking. All this fun, built by a world-class team.</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <!-- 
+      * =========================================
+      * MODAL: WORKSHOP BOOKING
+      * =========================================
+    -->
+    <div class="modal-overlay simple-modal" id="workshop-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="workshop-modal-title">Book Your Spot!</h3>
+                <button class="modal-close-btn" data-modal-close="workshop-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="workshop-form-target">
+                    <!-- JS will populate this form -->
+                </div>
+                
+                <div id="workshop-success-message" style="display: none;" class="checkout-success">
+                    <div class="checkout-success-icon" style="color: var(--color-teal);">✓</div>
+                    <h2>You're Booked!</h2>
+                    <p>Get ready to bake! We've sent a confirmation and payment link to your email. See you there!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 
+      * =========================================
+      * MODAL: CHECKOUT (E-COMMERCE FUNNEL)
+      * =========================================
+      * CTO NOTE: This single modal contains all 4 steps
+      * of the checkout process. JS will toggle the
+      * 'active' class on the 'checkout-step' divs.
+    -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content">
+            
+            <div class="modal-header">
+                <h3 class="modal-title" id="checkout-modal-title">Your Cart</h3>
+                <button class="modal-close-btn" data-modal-close="checkout-modal">&times;</button>
+            </div>
+            
+            <div class="modal-body" id="checkout-modal-body">
+
+                <!-- 
+                  * CHECKOUT STEP 1: CART SUMMARY
+                -->
+                <div class="checkout-step active" data-checkout-step="1">
+                    <div id="cart-items-container">
+                        <!-- JS will render cart items here -->
+                    </div>
+                    
+                    <div class="cart-empty-message" id="cart-empty-message" style="display: none;">
+                        <h3>Your Cart is Empty</h3>
+                        <p>Go on, add something delicious!</p>
+                        <button class="btn btn-primary mt-4" id="cart-continue-shopping-btn">Shop All Goodies</button>
+                    </div>
+                    
+                    <div class="cart-summary" id="cart-summary-box" style="display: none;">
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value" id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Shipping</span>
+                            <span class="summary-value" id="cart-shipping">Calculated at next step</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-value" id="cart-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 
+                  * CHECKOUT STEP 2: SHIPPING DETAILS
+                -->
+                <div class="checkout-step" data-checkout-step="2">
+                    <form id="shipping-form">
+                        <h4 class="mb-4 text-dark" style="font-family: var(--font-heading); font-size: 1.5rem;">Where are we sending this?</h4>
+                        <div class="form-group">
+                            <label for="ship-email" class="form-label">Email Address</label>
+                            <input type="email" id="ship-email" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                        <div class="grid grid-2-col">
+                            <div class="form-group">
+                                <label for="ship-fname" class="form-label">First Name</label>
+                                <input type="text" id="ship-fname" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ship-lname" class="form-label">Last Name</label>
+                                <input type="text" id="ship-lname" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ship-address" class="form-label">Address</label>
+                            <input type="text" id="ship-address" class="form-control" placeholder="123 Sweet Street" required>
+                        </div>
+                        <div class="grid grid-3-col">
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label for="ship-city" class="form-label">City</label>
+                                <input type="text" id="ship-city" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ship-zip" class="form-label">ZIP Code</label>
+                                <input type="text" id="ship-zip" class="form-control" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- 
+                  * CHECKOUT STEP 3: PAYMENT
+                -->
+                <div class="checkout-step" data-checkout-step="3">
+                    <form id="payment-form">
+                        <h4 class="mb-4 text-dark" style="font-family: var(--font-heading); font-size: 1.5rem;">Payment Details</h4>
+                        <p class="text-small text-gray-dark mb-4">
+                            This is a simulation. Do not enter real credit card information!
+                        </p>
+                        <div class="form-group">
+                            <label for="pay-cardnum" class="form-label">Card Number</label>
+                            <input type="text" id="pay-cardnum" class="form-control" placeholder="**** **** **** 4242" value="**** **** **** 4242">
+                        </div>
+                        <div class="form-group">
+                            <label for="pay-cardname" class="form-label">Name on Card</label>
+                            <input type="text" id="pay-cardname" class="form-control" placeholder="Zelle" value="Zelle">
+                        </div>
+                        <div class="grid grid-2-col">
+                            <div class="form-group">
+                                <label for="pay-expiry" class="form-label">Expiry (MM/YY)</label>
+                                <input type="text" id="pay-expiry" class="form-control" placeholder="12/28" value="12/28">
+                            </div>
+                            <div class="form-group">
+                                <label for="pay-cvc" class="form-label">CVC</label>
+                                <input type="text" id="pay-cvc" class="form-control" placeholder="123" value="123">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- 
+                  * CHECKOUT STEP 4: ORDER CONFIRMATION
+                -->
+                <div class="checkout-step" data-checkout-step="4">
+                    <div class="checkout-success">
+                        <div class="checkout-success-icon">✓</div>
+                        <h2>Order Placed!</h2>
+                        <p>
+                            Woohoo! We've got your order and will start baking soon.
+                            A confirmation email is on its way to you.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="checkout-footer" id="checkout-footer">
+                <!-- JS will dynamically change this button's text and data-action -->
+                <button class="btn btn-primary btn-full" id="checkout-next-btn" data-checkout-action="next" data-next-step="2">
+                    Proceed to Shipping
+                </button>
+                <button class="btn btn-outline-dark btn-full mt-2" id="checkout-prev-btn" data-checkout-action="prev" data-prev-step="0" style="display: none;">
+                    Back to Cart
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 
+      * =========================================
+      * JAVASCRIPT APPLICATION (CTO)
+      * =========================================
+      * All application logic is contained here.
+      * This is a self-contained JS application.
+      * We use a single 'app' object to manage state
+      * and functionality, demonstrating clean architecture.
+    -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    
+        /**
+         * =========================================
+         * CTO NOTE: APP STATE & DATABASES
+         * =========================================
+         * This is the "brain" of our simulation.
+         * 'app.state' holds the live data (cart, current page).
+         * 'app.db' simulates our backend databases.
+         */
+        
+        const app = {
+            state: {
+                activePage: 'home',
+                cart: [], // Stores { id, name, price, quantity, image }
+                checkoutStep: 1,
+            },
+            
+            // Simulates the product database
+            db: {
+                products: {
+                    'p1': {
+                        id: 'p1',
+                        name: 'Classic Red Velvet Cupcakes',
+                        price: 24.00,
+                        image: 'https://placehold.co/600x600/fce7f3/db2777?text=Red+Velvet+Cupcakes',
+                        description: 'A dozen of our signature red velvet cupcakes with rich, tangy cream cheese frosting and a sprinkle of cake crumbs. A true classic!'
+                    },
+                    'p2': {
+                        id: 'p2',
+                        name: 'Zelle\'s "Funfetti" Birthday Cake',
+                        price: 65.00,
+                        image: 'https://placehold.co/600x600/ccfbf1/0d9488?text=Funfetti+Cake',
+                        description: 'The ultimate party starter! A 6-inch, 3-layer vanilla bean cake packed with colorful sprinkles, finished with a vanilla buttercream and more sprinkles. Serves 10-12.'
+                    },
+                    'p3': {
+                        id: 'p3',
+                        name: 'Gooey Chocolate Chip Cookie Box',
+                        price: 30.00,
+                        image: 'https://placehold.co/600x600/fce7f3/db2777?text=Cookie+Box',
+                        description: 'One dozen big, gooey, and glorious chocolate chip cookies, packed with two kinds of chocolate. Perfect for sharing (or not, we don\'t judge).'
+                    },
+                    'p4': {
+                        id: 'p4',
+                        name: 'Salted Caramel Brownie Batch',
+                        price: 32.00,
+                        image: 'https://placehold.co/600x600/ccfbf1/0d9488?text=Brownies',
+                        description: 'A full 9x9 pan of our fudgy dark chocolate brownies, swirled with homemade salted caramel. Cut into 9 large or 16 small squares.'
+                    },
+                    'p5': {
+                        id: 'p5',
+                        name: 'Custom Celebration Cake (Deposit)',
+                        price: 100.00,
+                        image: 'https://placehold.co/600x600/fce7f3/db2777?text=Custom+Cake+Deposit',
+                        description: 'Let\'s create your dream cake! This is the initial deposit to secure your date. We\'ll contact you (off the wa.link!) to design your cake. Final price depends on design.'
+                    },
+                    'p6': {
+                        id: 'p6',
+                        name: 'Assorted Macaron Box (12)',
+                        price: 36.00,
+                        image: 'https://placehold.co/600x600/ccfbf1/0d9488?text=Macarons',
+                        description: 'A beautiful box of 12 assorted French macarons. Flavors change seasonally and include favorites like Pistachio, Raspberry Rose, and Salted Caramel.'
+                    },
+                    'p7': {
+                        id: 'p7',
+                        name: 'Lemon & Blueberry Loaf Cake',
+                        price: 22.00,
+                        image: 'https://placehold.co/600x600/fce7f3/db2777?text=Lemon+Loaf',
+                        description: 'A bright and zesty lemon loaf cake, bursting with juicy blueberries and topped with a sweet lemon glaze. Perfect with your morning coffee.'
+                    },
+                    'p8': {
+                        id: 'p8',
+                        name: '"The Zelle" Party Box',
+                        price: 75.00,
+                        image: 'https://placehold.co/600x600/ccfbf1/0d9488?text=Party+Box',
+                        description: 'Can\'t decide? Get the best of everything! This box includes 4 Red Velvet Cupcakes, 4 Choc Chip Cookies, and 4 Salted Caramel Brownies.'
+                    }
+                },
+                
+                // Simulates the workshops database
+                workshops: {
+                    'w1': {
+                        id: 'w1',
+                        name: 'Intro to Sourdough Success',
+                        image: 'https://placehold.co/800x600/fce7f3/db2777?text=Sourdough+Workshop',
+                        date: 'Saturday, Nov 15th @ 10 AM',
+                        duration: '3 Hours',
+                        price: '$95',
+                        description: 'Finally master the art of sourdough! In this hands-on workshop, you\'ll learn how to feed and maintain a starter, mix and shape your dough, and get that perfect crusty loaf.'
+                    },
+                    'w2': {
+                        id: 'w2',
+                        name: 'Creative Cupcake Decorating',
+                        image: 'https://placehold.co/800x600/ccfbf1/0d9488?text=Cupcake+Workshop',
+                        date: 'Sunday, Nov 16th @ 1 PM',
+                        duration: '2 Hours',
+                        price: '$75',
+                        description: 'Learn to pipe like a pro! We\'ll cover different buttercream styles, color mixing, and how to use various piping tips to create beautiful, Instagram-worthy cupcakes.'
+                    }
+                }
+            },
+
+            /**
+             * =========================================
+             * CTO NOTE: CORE APP INITIALIZATION
+             * =========================================
+             */
+            init: () => {
+                console.log("Initializing Zelle's App...");
+                app.addListeners();
+                app.renderShop();
+                app.renderWorkshops();
+                app.checkout.renderSummary(); // Ensure cart is correctly shown on load
+                app.navigate('home', true); // Go to home page on load
+                console.log('App Ready.');
+            },
+            
+            /**
+             * =========================================
+             * CTO NOTE: CORE SPA NAVIGATION
+             * =========================================
+             * This function simulates page navigation by
+             * toggling the 'active' class on our <section> pages.
+             */
+            navigate: (pageId, isInitialLoad = false) => {
+                app.state.activePage = pageId;
+                
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                const targetPage = document.getElementById(`page-${pageId}`);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                } else {
+                    console.error(`Navigation error: Page 'page-${pageId}' not found.`);
+                    document.getElementById('page-home').classList.add('active');
+                }
+                
+                // Update nav links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.navlink === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Close mobile nav if open
+                document.getElementById('header-content').classList.remove('mobile-nav-open');
+                
+                if (!isInitialLoad) {
+                    window.scrollTo(0, 0);
+                }
+            },
+            
+            /**
+             * =========================================
+             * CTO NOTE: E-COMMERCE ENGINE (SHOP & PDP)
+             * =========================================
+             */
+             
+            // Renders all products on the "Shop All" page
+            renderShop: () => {
+                const gridTarget = document.getElementById('product-grid-target');
+                if (!gridTarget) return;
+                
+                let html = '';
+                for (const productId in app.db.products) {
+                    const product = app.db.products[productId];
+                    html += `
+                        <div class="product-card">
+                            <a href="#" class="product-card-image-link" data-product-id="${product.id}">
+                                <div class="product-card-image">
+                                    <img src="${product.image}" alt="${product.name}">
+                                </div>
+                            </a>
+                            <div class="product-card-content">
+                                <a href="#" class="product-card-image-link" data-product-id="${product.id}">
+                                    <h4 class="product-card-title">${product.name}</h4>
+                                </a>
+                                <div class="product-card-price">$${product.price.toFixed(2)}</div>
+                                <div class="product-card-actions">
+                                    <button class="btn btn-primary btn-small btn-full add-to-cart-btn" data-product-id="${product.id}">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                gridTarget.innerHTML = html;
+            },
+            
+            // Renders a single product on the "Product Detail Page"
+            renderPDP: (productId) => {
+                const product = app.db.products[productId];
+                if (!product) return;
+                
+                const pdpTarget = document.getElementById('pdp-content-target');
+                if (!pdpTarget) return;
+                
+                pdpTarget.innerHTML = `
+                    <div class="pdp-image-gallery">
+                        <div class="pdp-main-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                    </div>
+                    <div class="pdp-details">
+                        <h1>${product.name}</h1>
+                        <div class="pdp-price">$${product.price.toFixed(2)}</div>
+                        <div class="pdp-description">
+                            <p>${product.description}</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="pdp-quantity" class="form-label">Quantity</label>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" data-action="decrease">-</button>
+                                <input type="number" class="quantity-input" id="pdp-quantity-input" value="1" min="1">
+                                <button class="quantity-btn" data-action="increase">+</button>
+                            </div>
+                        </div>
+                        <div class="pdp-actions">
+                            <button class="btn btn-primary" id="pdp-add-to-cart-btn" data-product-id="${product.id}">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                app.navigate('pdp');
+            },
+
+            /**
+             * =========================================
+             * CTO NOTE: CART & CHECKOUT LOGIC
+             * =========================================
+             */
+            cart: {
+                // Adds an item to the app.state.cart
+                add: (productId, quantity) => {
+                    const product = app.db.products[productId];
+                    if (!product) return;
+                    
+                    quantity = parseInt(quantity, 10);
+                    if (isNaN(quantity) || quantity < 1) quantity = 1;
+                    
+                    const existingItem = app.state.cart.find(item => item.id === productId);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += quantity;
+                    } else {
+                        app.state.cart.push({
+                            id: product.id,
+                            name: product.name,
+                            price: product.price,
+                            image: product.image,
+                            quantity: quantity
+                        });
+                    }
+                    
+                    console.log('Cart Updated:', app.state.cart);
+                    app.cart.updateIcon();
+                    app.checkout.renderSummary();
+                    app.showToast(`${product.name} added to cart!`);
+                },
+                
+                // Removes an item from the cart
+                remove: (productId) => {
+                    app.state.cart = app.state.cart.filter(item => item.id !== productId);
+                    app.cart.updateIcon();
+                    app.checkout.renderSummary();
+                },
+                
+                // Updates the quantity of a cart item
+                updateQuantity: (productId, newQuantity) => {
+                    newQuantity = parseInt(newQuantity, 10);
+                    const cartItem = app.state.cart.find(item => item.id === productId);
+                    if (!cartItem) return;
+
+                    if (isNaN(newQuantity) || newQuantity < 1) {
+                        app.cart.remove(productId);
+                    } else {
+                        cartItem.quantity = newQuantity;
+                    }
+                    
+                    app.cart.updateIcon();
+                    app.checkout.renderSummary();
+                },
+                
+                // Updates the little number on the cart icon
+                updateIcon: () => {
+                    const totalItems = app.state.cart.reduce((total, item) => total + item.quantity, 0);
+                    const cartCountEl = document.getElementById('cart-item-count');
+                    
+                    cartCountEl.textContent = totalItems;
+                    
+                    // Animate the counter
+                    cartCountEl.style.transform = 'scale(1.3)';
+                    cartCountEl.style.backgroundColor = 'var(--color-teal)';
+                    setTimeout(() => {
+                        cartCountEl.style.transform = 'scale(1)';
+                        cartCountEl.style.backgroundColor = 'var(--color-pink)';
+                    }, 200);
+                }
+            },
+            
+            checkout: {
+                // Opens the checkout modal
+                open: () => {
+                    app.state.checkoutStep = 1;
+                    app.checkout.goToStep(1);
+                    document.getElementById('checkout-modal').classList.add('active');
+                },
+                
+                // Closes the checkout modal
+                close: () => {
+                    document.getElementById('checkout-modal').classList.remove('active');
+                },
+                
+                // Renders the cart items and totals in the modal
+                renderSummary: () => {
+                    const itemsContainer = document.getElementById('cart-items-container');
+                    const emptyMessage = document.getElementById('cart-empty-message');
+                    const summaryBox = document.getElementById('cart-summary-box');
+                    const nextBtn = document.getElementById('checkout-next-btn');
+                    
+                    if (app.state.cart.length === 0) {
+                        itemsContainer.innerHTML = '';
+                        emptyMessage.style.display = 'block';
+                        summaryBox.style.display = 'none';
+                        nextBtn.style.display = 'none';
+                    } else {
+                        emptyMessage.style.display = 'none';
+                        summaryBox.style.display = 'block';
+                        nextBtn.style.display = 'block';
+                        
+                        let itemsHtml = '';
+                        let subtotal = 0;
+                        
+                        app.state.cart.forEach(item => {
+                            const itemTotal = item.price * item.quantity;
+                            subtotal += itemTotal;
+                            
+                            itemsHtml += `
+                                <div class="cart-item">
+                                    <div class="cart-item-image">
+                                        <img src="${item.image}" alt="${item.name}">
+                                    </div>
+                                    <div class="cart-item-details">
+                                        <div class="cart-item-title">${item.name}</div>
+                                        <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                                        <div class="cart-item-actions">
+                                            <div class="quantity-selector" data-product-id="${item.id}">
+                                                <button class="quantity-btn" data-action="decrease">-</button>
+                                                <input type="number" class="quantity-input cart-quantity-input" value="${item.quantity}" min="1" data-product-id="${item.id}">
+                                                <button class="quantity-btn" data-action="increase">+</button>
+                                            </div>
+                                            <button class="btn-link text-small cart-item-remove-btn" data-product-id="${item.id}">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        itemsContainer.innerHTML = itemsHtml;
+                        document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+                        document.getElementById('cart-total').textContent = `$${subtotal.toFixed(2)}`;
+                    }
+                },
+                
+                // The state machine for the multi-step checkout
+                goToStep: (step) => {
+                    app.state.checkoutStep = step;
+                    
+                    document.querySelectorAll('.checkout-step').forEach(el => el.classList.remove('active'));
+                    document.querySelector(`.checkout-step[data-checkout-step="${step}"]`).classList.add('active');
+                    
+                    const modalTitle = document.getElementById('checkout-modal-title');
+                    const nextBtn = document.getElementById('checkout-next-btn');
+                    const prevBtn = document.getElementById('checkout-prev-btn');
+                    
+                    switch(step) {
+                        case 1:
+                            modalTitle.textContent = 'Your Cart';
+                            nextBtn.textContent = 'Proceed to Shipping';
+                            nextBtn.dataset.nextStep = '2';
+                            prevBtn.style.display = 'none';
+                            nextBtn.style.display = app.state.cart.length > 0 ? 'block' : 'none';
+                            break;
+                        case 2:
+                            modalTitle.textContent = 'Shipping Details';
+                            nextBtn.textContent = 'Continue to Payment';
+                            nextBtn.dataset.nextStep = '3';
+                            prevBtn.style.display = 'block';
+                            prevBtn.dataset.prevStep = '1';
+                            nextBtn.style.display = 'block';
+                            break;
+                        case 3:
+                            modalTitle.textContent = 'Payment Details';
+                            nextBtn.textContent = 'Place Your Order';
+                            nextBtn.dataset.nextStep = '4';
+                            prevBtn.style.display = 'block';
+                            prevBtn.dataset.prevStep = '2';
+                            nextBtn.style.display = 'block';
+                            break;
+                        case 4:
+                            modalTitle.textContent = 'Order Confirmed!';
+                            nextBtn.textContent = 'Close';
+                            nextBtn.dataset.nextStep = 'close';
+                            prevBtn.style.display = 'none';
+                            // Clear the cart
+                            app.state.cart = [];
+                            app.cart.updateIcon();
+                            break;
+                    }
+                }
+            },
+            
+            /**
+             * =========================================
+             * CTO NOTE: WORKSHOP ENGINE
+             * =========================================
+             */
+            
+            // Renders all workshops on the "Workshops" page
+            renderWorkshops: () => {
+                const gridTarget = document.getElementById('workshop-grid-target');
+                if (!gridTarget) return;
+                
+                let html = '';
+                for (const workshopId in app.db.workshops) {
+                    const ws = app.db.workshops[workshopId];
+                    html += `
+                        <div class="workshop-card">
+                            <div class="workshop-image">
+                                <img src="${ws.image}" alt="${ws.name}">
+                            </div>
+                            <div class="workshop-content">
+                                <h3>${ws.name}</h3>
+                                <div class="workshop-meta">
+                                    <div class="meta-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+                                        ${ws.date}
+                                    </div>
+                                    <div class="meta-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                        ${ws.duration}
+                                    </div>
+                                    <div class="meta-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.768 0-1.536.219-2.121.659-.951.712-.951 1.97 0 2.682z" /></svg>
+                                        ${ws.price}
+                                    </div>
+                                </div>
+                                <p>${ws.description}</p>
+                                <button class="btn btn-secondary mt-2 book-workshop-btn" data-workshop-id="${ws.id}">Book Your Spot</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                gridTarget.innerHTML = html;
+            },
+            
+            workshops: {
+                // Opens the booking modal
+                openModal: (workshopId) => {
+                    const ws = app.db.workshops[workshopId];
+                    if (!ws) return;
+                    
+                    document.getElementById('workshop-modal-title').textContent = `Book: ${ws.name}`;
+                    const formTarget = document.getElementById('workshop-form-target');
+                    
+                    // Reset form/success state
+                    document.getElementById('workshop-success-message').style.display = 'none';
+                    formTarget.style.display = 'block';
+                    
+                    formTarget.innerHTML = `
+                        <p>You're booking for <strong>${ws.name}</strong> on ${ws.date}. Just fill out your details below to reserve your spot!</p>
+                        <form id="workshop-booking-form" class="mt-4">
+                            <input type="hidden" id="ws-id" value="${ws.id}">
+                            <div class="form-group">
+                                <label for="ws-name" class="form-label">Full Name</label>
+                                <input type="text" id="ws-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ws-email" class="form-label">Email Address</label>
+                                <input type="email" id="ws-email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ws-guests" class="form-label">Number of Spots</label>
+                                <input type="number" id="ws-guests" class="form-control" value="1" min="1" max="5">
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-full mt-2" id="submit-booking-btn">Confirm Booking</button>
+                        </form>
+                    `;
+                    
+                    document.getElementById('workshop-modal').classList.add('active');
+                },
+                
+                // Closes the booking modal
+                closeModal: () => {
+                    document.getElementById('workshop-modal').classList.remove('active');
+                },
+                
+                // Simulates submitting the booking form
+                submitBooking: () => {
+                    const name = document.getElementById('ws-name').value;
+                    const email = document.getElementById('ws-email').value;
+                    
+                    if (!name || !email) {
+                        alert('Please fill out your name and email!');
+                        return;
+                    }
+                    
+                    // Show success message
+                    document.getElementById('workshop-form-target').style.display = 'none';
+                    document.getElementById('workshop-success-message').style.display = 'block';
+                }
+            },
+            
+            /**
+             * =========================================
+             * CTO NOTE: HELPER UTILITIES
+             * =========================================
+             */
+             
+            // Shows a "toast" notification
+            showToast: (message) => {
+                const toast = document.createElement('div');
+                toast.className = 'toast-notification';
+                toast.textContent = message;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 10);
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        document.body.removeChild(toast);
+                    }, 400);
+                }, 3000);
+            },
+            
+            // Formats currency
+            formatCurrency: (amount) => {
+                return `$${amount.toFixed(2)}`;
+            },
+
+            /**
+             * =========================================
+             * CTO NOTE: MASTER EVENT LISTENER
+             * =========================================
+             * We use event delegation on the body for
+             * performance. This one listener handles
+             * all clicks for the entire application.
+             */
+            addListeners: () => {
+                document.body.addEventListener('click', (e) => {
+                    
+                    // --- Navigation ---
+                    const navLink = e.target.closest('[data-navlink]');
+                    if (navLink) {
+                        e.preventDefault();
+                        app.navigate(navLink.dataset.navlink);
+                    }
+                    
+                    // --- Mobile Nav Toggle ---
+                    const mobileToggle = e.target.closest('#mobile-menu-toggle');
+                    if (mobileToggle) {
+                        document.getElementById('header-content').classList.toggle('mobile-nav-open');
+                    }
+                    
+                    // --- Shop / PDP ---
+                    const productLink = e.target.closest('.product-card-image-link');
+                    if (productLink) {
+                        e.preventDefault();
+                        app.renderPDP(productLink.dataset.productId);
+                    }
+                    
+                    const shopAtcBtn = e.target.closest('.add-to-cart-btn');
+                    if (shopAtcBtn) {
+                        e.preventDefault();
+                        app.cart.add(shopAtcBtn.dataset.productId, 1);
+                    }
+                    
+                    const pdpAtcBtn = e.target.closest('#pdp-add-to-cart-btn');
+                    if (pdpAtcBtn) {
+                        e.preventDefault();
+                        const quantity = document.getElementById('pdp-quantity-input').value;
+                        app.cart.add(pdpAtcBtn.dataset.productId, quantity);
+                    }
+                    
+                    // --- Quantity Buttons (PDP & Cart) ---
+                    const quantityBtn = e.target.closest('.quantity-btn');
+                    if (quantityBtn) {
+                        const selector = quantityBtn.closest('.quantity-selector');
+                        const input = selector.querySelector('.quantity-input');
+                        let currentValue = parseInt(input.value, 10);
+                        
+                        if (quantityBtn.dataset.action === 'increase') {
+                            currentValue++;
+                        } else if (quantityBtn.dataset.action === 'decrease') {
+                            currentValue = Math.max(1, currentValue - 1);
+                        }
+                        input.value = currentValue;
+                        
+                        if (input.classList.contains('cart-quantity-input')) {
+                            app.cart.updateQuantity(input.dataset.productId, currentValue);
+                        }
+                    }
+                    
+                    // --- Checkout Modal ---
+                    if (e.target.closest('#cart-icon-wrapper')) app.checkout.open();
+                    
+                    const modalClose = e.target.closest('[data-modal-close]');
+                    if (modalClose) {
+                        const modalId = modalClose.dataset.modalClose;
+                        document.getElementById(modalId).classList.remove('active');
+                    }
+                    
+                    if (e.target.closest('#cart-continue-shopping-btn')) {
+                        app.checkout.close();
+                        app.navigate('shop');
+                    }
+                    
+                    const checkoutNext = e.target.closest('#checkout-next-btn');
+                    if (checkoutNext) {
+                        const nextStep = checkoutNext.dataset.nextStep;
+                        if (nextStep === 'close') {
+                            app.checkout.close();
+                        } else {
+                            app.checkout.goToStep(parseInt(nextStep, 10));
+                        }
+                    }
+                    
+                    if (e.target.closest('#checkout-prev-btn')) {
+                        app.checkout.goToStep(parseInt(e.target.closest('#checkout-prev-btn').dataset.prevStep, 10));
+                    }
+                    
+                    // --- Cart Item Actions ---
+                    const removeBtn = e.target.closest('.cart-item-remove-btn');
+                    if (removeBtn) {
+                        app.cart.remove(removeBtn.dataset.productId);
+                    }
+                    
+                    // --- Workshop Booking ---
+                    const bookBtn = e.target.closest('.book-workshop-btn');
+                    if (bookBtn) {
+                        e.preventDefault();
+                        app.workshops.openModal(bookBtn.dataset.workshopId);
+                    }
+                    
+                    if (e.target.closest('#submit-booking-btn')) {
+                        app.workshops.submitBooking();
+                    }
+                });
+                
+                // Handle cart quantity input changes (e.g., typing)
+                document.getElementById('cart-items-container').addEventListener('change', (e) => {
+                    const quantityInput = e.target.closest('.cart-quantity-input');
+                    if (quantityInput) {
+                        app.cart.updateQuantity(quantityInput.dataset.productId, quantityInput.value);
+                    }
+                });
+            }
+        };
+        
+        // Let's get this party started!
+        app.init();
+    
+    });
+    </script>
+</body>
+</html>
