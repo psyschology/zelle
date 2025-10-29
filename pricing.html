@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Zelle's Baking & Cooking</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts: Poppins (headings) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-pink': '#EC4899', // Main Pink
+                        'brand-teal': '#14B8A6', // Accent Teal
+                        'brand-dark': '#1F2937', // Dark Text
+                        'brand-light-gray': '#F9FAFB', // Light BG
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Internal CSS for custom styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFF;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Pricing Card Styles */
+        .pricing-card {
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .pricing-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: var(--delay, 0s);
+        }
+
+        .pricing-card-hero {
+            border-color: #EC4899;
+            transform: scale(1.05); /* Make it pop on desktop */
+        }
+        
+        .badge {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%, 8% 50%);
+        }
+        
+        /* Feature Comparison Table Styles */
+        .check {
+            color: #10B981; /* Green */
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        .cross {
+            color: #EF4444; /* Red */
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* * ========================================
+         * Responsive Table CSS (FIXED)
+         * ========================================
+        */
+        @media (max-width: 768px) {
+            .comparison-table {
+                display: block;
+                width: 100%;
+            }
+            .comparison-table thead {
+                display: none; /* Hide desktop headers */
+            }
+            .comparison-table tbody {
+                display: block;
+                width: 100%;
+            }
+            .comparison-table tr {
+                display: block;
+                width: 100%;
+                margin-bottom: 1.5rem;
+                border: 2px solid #E5E7EB;
+                border-radius: 0.5rem;
+                overflow: hidden;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            }
+            .comparison-table tr.section-header {
+                border: none;
+                margin-bottom: 0.5rem;
+                box-shadow: none;
+            }
+            .comparison-table tr.section-header td {
+                padding: 0.5rem 0;
+                font-size: 1.25rem;
+                text-align: left;
+                background-color: transparent !important;
+                color: #1F2937;
+            }
+            
+            .comparison-table td {
+                display: flex; /* This is the key */
+                justify-content: space-between; /* This is the key */
+                align-items: center;
+                width: 100%;
+                text-align: right;
+                padding: 1rem;
+                border-bottom: 1px solid #F3F4F6;
+                font-size: 0.9rem;
+            }
+            .comparison-table td:last-child {
+                border-bottom: none;
+            }
+
+            /* This creates the text label on the left from the data-label attribute */
+            .comparison-table td::before {
+                content: attr(data-label); /* Use the HTML data-label */
+                font-weight: 600;
+                color: #374151;
+                text-align: left;
+                padding-right: 1rem; /* Add some spacing */
+            }
+            
+            /* This is the first cell (feature name), which acts as the header card */
+            .comparison-table td.feature-name {
+                background-color: #1F2937;
+                color: white;
+                text-align: left;
+                font-size: 1rem;
+                font-weight: 700;
+                padding: 1rem;
+                display: block; /* Override flex */
+            }
+            
+            /* Hide the ::before pseudo-element for the feature-name cell */
+            .comparison-table td.feature-name::before {
+                display: none;
+            }
+        }
+
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header class="py-5 border-b border-gray-100">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <h1 class="text-3xl font-heading text-brand-pink">Zelle's</h1>
+            <nav>
+                <a href="#pricing" class="font-sans font-medium text-brand-dark hover:text-brand-pink">Pricing</a>
+                <a href="#compare" class="font-sans font-medium text-brand-dark hover:text-brand-pink ml-6">Compare Plans</a>
+                <a href="#cta" class="font-sans font-medium text-brand-dark hover:text-brand-pink ml-6">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Section 1: Hero & Pricing Table -->
+        <section id="pricing" class="py-20 md:py-32 bg-brand-light-gray">
+            <div class="container mx-auto px-6">
+                <!-- Heading -->
+                <div class="max-w-3xl mx-auto text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-heading text-brand-dark">Choose Your Perfect Plan</h2>
+                    <p class="text-lg text-gray-600 mt-4">We're not just building you a website. We're building your business. Choose the plan that's right for your ambition.</p>
+                </div>
+
+                <!-- Pricing Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+                    <!-- Plan 1: Starter Site (The Decoy) -->
+                    <div class="pricing-card bg-white border border-gray-200 rounded-xl shadow-lg p-8 flex flex-col" style="--delay: 0.1s;">
+                        <h3 class="text-2xl font-heading text-brand-teal">Starter Site</h3>
+                        <p class="text-gray-500 text-sm mt-1">Get online fast.</p>
+                        
+                        <div class="text-5xl font-heading text-brand-dark my-6">
+                            ₹1,999
+                            <span class="text-base font-sans text-gray-500">one-time</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6">A beautiful, single-page "digital business card" that funnels all customers to your WhatsApp.</p>
+                        
+                        <ul class="space-y-3 text-gray-700 mb-8 flex-grow">
+                            <li class="flex items-center"><span class="check mr-3">✓</span>1-Page Professional Site</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>WhatsApp Order Redirect</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>QR Code Menu</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>.jetweblabs.in Subdomain</li>
+                        </ul>
+                        
+                        <a href="https://ig.me/m/jetweblabs" target="_blank" class="w-full text-center bg-brand-teal text-white py-3 px-6 rounded-lg font-heading text-lg hover:bg-teal-600 transition-colors">
+                            Get Started
+                        </a>
+                    </div>
+
+                    <!-- Plan 2: Pro E-commerce (THE HERO) -->
+                    <div class="pricing-card pricing-card-hero bg-brand-dark text-white border-4 border-brand-pink rounded-xl shadow-2xl p-8 flex flex-col relative" style="--delay: 0s;">
+                        <div class="badge absolute -top-4 right-6 bg-brand-pink text-white font-heading text-sm py-2 px-5 rounded-md">MOST POPULAR</div>
+                        
+                        <h3 class="text-2xl font-heading text-white">Pro E-commerce</h3>
+                        <p class="text-pink-300 text-sm mt-1">Build a real business.</p>
+                        
+                        <div class="text-5xl font-heading text-white my-6">
+                            ₹9,999
+                            <span class="text-base font-sans text-pink-200">one-time</span>
+                        </div>
+                        
+                        <p class="text-pink-100 mb-6">Everything from the demo. A full e-commerce store with cart, payments, and an admin panel to manage it all.</p>
+                        
+                        <ul class="space-y-3 text-white mb-8 flex-grow">
+                            <li class="flex items-center"><span class="check mr-3">✓</span><strong>Everything in Starter, PLUS:</strong></li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>Full E-commerce Store</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>Shopping Cart & Checkout</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>Online Payment Gateway Setup</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>Easy-to-Use Admin Panel</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span><strong>Free</strong> .com Domain</li>
+                        </ul>
+                        
+                        <a href="https://ig.me/m/jetweblabs" target="_blank" class="w-full text-center bg-brand-pink text-white py-3 px-6 rounded-lg font-heading text-lg hover:bg-pink-700 transition-colors">
+                            Get Started
+                        </a>
+                    </div>
+
+                    <!-- Plan 3: Growth Partner (The Anchor) -->
+                    <div class="pricing-card bg-white border border-gray-200 rounded-xl shadow-lg p-8 flex flex-col" style="--delay: 0.2s;">
+                        <h3 class="text-2xl font-heading text-brand-teal">Growth Partner</h3>
+                        <p class="text-gray-500 text-sm mt-1">Dominate your market.</p>
+                        
+                        <div class="text-5xl font-heading text-brand-dark my-6">
+                            ₹19,999
+                            <span class="text-base font-sans text-gray-500">one-time</span>
+                        </div>
+                        <p class="text-center font-bold text-gray-700 -mt-4 mb-6">+ ₹3,999 / month</p>
+                        
+                        <p class="text-gray-600 mb-6">Your complete outsourced tech and marketing team. We build the store, then we run your social media and SEO.</p>
+                        
+                        <ul class="space-y-3 text-gray-700 mb-8 flex-grow">
+                            <li class="flex items-center"><span class="check mr-3">✓</span><strong>Everything in Pro, PLUS:</strong></li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>Monthly Social Media Mgmt</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>Monthly SEO & Blogging</li>
+                            <li class="flex items-center"><span class="check mr-3">✓</span>Priority Support</li>
+                        </ul>
+                        
+                        <a href="https://ig.me/m/jetweblabs" target="_blank" class="w-full text-center bg-brand-teal text-white py-3 px-6 rounded-lg font-heading text-lg hover:bg-teal-600 transition-colors">
+                            Get Started
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Feature Comparison Table -->
+        <section id="compare" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="max-w-3xl mx-auto text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-heading text-brand-dark">The Nitty-Gritty Details</h2>
+                    <p class="text-lg text-gray-600 mt-4">See exactly what you get. The "Pro" plan is everything we showed you in the demo.</p>
+                </div>
+
+                <!-- 
+                  Responsive Table:
+                  On desktop, it's a standard <table>.
+                  On mobile, CSS transforms it into a list of "cards" for readability.
+                -->
+                <table class="comparison-table w-full max-w-6xl mx-auto text-center">
+                    <thead class="bg-brand-light-gray">
+                        <tr>
+                            <th class="p-6 text-left font-heading text-lg">Features</th>
+                            <th class="p-6 font-heading text-lg">Starter Site</th>
+                            <th class="p-6 font-heading text-lg text-brand-pink">Pro E-commerce</th>
+                            <th class="p-6 font-heading text-lg">Growth Partner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Section Header -->
+                        <tr class="section-header">
+                            <td colspan="4" class="p-4 bg-gray-50 text-left font-heading text-2xl text-brand-dark">
+                                Core Website Features
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">1-Page Professional Site</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="check">✓</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Unlimited Pages</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Custom .com Domain (Free 1st Year)</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">.jetweblabs.in Subdomain</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="check">✓</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="cross">✗</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="cross">✗</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Mobile & Tablet Optimized</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="check">✓</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+
+                          <!-- Section Header -->
+                        <tr class="section-header">
+                            <td colspan="4" class="p-4 bg-gray-50 text-left font-heading text-2xl text-brand-dark">
+                                E-commerce & Automation
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">WhatsApp Order Redirect</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="check">✓</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Full Shopping Cart & Checkout</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Online Payment Gateway (UPI, GPay, Cards)</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Full Admin Panel</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Manage Orders & Customers</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Add/Edit Unlimited Products</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Create Discount Codes</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+
+                        <!-- Section Header -->
+                        <tr class="section-header">
+                            <td colspan="4" class="p-4 bg-gray-50 text-left font-heading text-2xl text-brand-dark">
+                                Hosting & Support
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Secure SSL Certificate</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="check">✓</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Premium Web Hosting</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="check">✓</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Email & WhatsApp Support</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="check">✓</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Priority Support</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="cross">✗</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        
+                        <!-- Section Header -->
+                        <tr class="section-header">
+                            <td colspan="4" class="p-4 bg-gray-50 text-left font-heading text-2xl text-brand-dark">
+                                Marketing & Growth
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Basic SEO Setup</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="check">✓</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Monthly Social Media Management</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="cross">✗</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name p-4 text-left text-gray-700">Monthly SEO & Blog Content</td>
+                            <td data-label="Starter Site" class="plan-starter"><span class="cross">✗</span></td>
+                            <td data-label="Pro E-commerce" class="plan-pro"><span class="cross">✗</span></td>
+                            <td data-label="Growth Partner" class="plan-growth"><span class="check">✓</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 3: Final CTA -->
+        <section id="cta" class="py-20 md:py-32 bg-brand-dark">
+            <div class="container mx-auto px-6 text-center max-w-2xl">
+                <h2 class="text-4xl md:text-5xl font-heading text-white">Ready to build your brand?</h2>
+                <p class="text-lg text-gray-300 mt-6 mb-10">We're excited to partner with Zelle's! To get started, let's chat. Send us a message on Instagram and we'll secure your spot and start the design process immediately.</p>
+                <a href="https://ig.me/m/jetweblabs" target="_blank" class="inline-block bg-brand-pink text-white py-4 px-12 rounded-lg font-heading text-xl shadow-lg hover:bg-pink-700 transition-colors transform hover:scale-105">
+                    Start Our Chat on Instagram
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-gray-50">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-500">&copy; 2025 JetWebLabs. All rights reserved. Pricing for Zelle's Baking & Cooking.</p>
+        </div>
+    </footer>
+    
+    <!-- 
+      JavaScript for animations
+      This adds the subtle "fade-in-up" effect on the pricing cards.
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.pricing-card');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                cards.forEach(card => {
+                    observer.observe(card);
+                });
+            } else {
+                // Fallback for older browsers
+                cards.forEach(card => {
+                    card.classList.add('is-visible');
+                    card.style.opacity = 1;
+                    card.style.transform = 'none';
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
